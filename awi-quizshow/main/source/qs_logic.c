@@ -40,7 +40,7 @@ void logic_task()
     while (true)
     {
         // task wait from take notification
-        if (xTaskNotifyWait(0, 0, &ulval, portMAX_DELAY))
+        if (xTaskNotifyWait(0, 0, &ulval, pdMS_TO_TICKS(100)))
         {
             // determine if bt rcv value and the specific task state of RESET
             if (ulval == RST_VAL) {
@@ -53,10 +53,12 @@ void logic_task()
         }
         // When scan task is supended, check for restart button input
         if (eTaskGetState(scanHandle) == eSuspended) {
+            printf("waiting for reset\n");
             // Read port 1 of UE101A
             *read = i2c_get_restart();
             // Check if restart button pressed
             if (RSTRT(read)) {
+                printf("Manual restart request received\n");
                 logic_init();
             }
         }

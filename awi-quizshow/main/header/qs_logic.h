@@ -22,6 +22,7 @@ extern "C" {
 
 // Handles for external access to logic tasks
 extern TaskHandle_t scanHandle;
+extern bool scanning;
 
 // Definitions for player bit from I2C read
 #define PLYR1(r)    ((*r & (1<<0)) >= 1)    // Player 1 Pushbutton pressed
